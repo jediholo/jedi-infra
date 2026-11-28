@@ -2,7 +2,7 @@ fullnameOverride: jedi-demo
 
 image:
   repository: ghcr.io/jediholo/rpmod-game
-  tag: 0.5.1-20261012-2045-197bae4
+  tag: master-2026.11.28-a35a508
 
 service:
   port: 29074
