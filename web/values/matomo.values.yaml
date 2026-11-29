@@ -2,7 +2,7 @@ fullnameOverride: matomo
 
 image:
   repository: docker.io/matomo
-  tag: "5.14.2"
+  tag: "5.14.3"
 
 nodeSelector:
   server-role-web: "true"
