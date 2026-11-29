@@ -2,7 +2,7 @@ fullnameOverride: jedi-demo
 
 image:
   repository: ghcr.io/jediholo/rpmod-game
-  tag: master-2026.11.28-a35a508
+  tag: 0.5.2
 
 service:
   port: 29074
@@ -25,7 +25,7 @@ volumeMounts:
 jka:
   homepath: /home/jka/jedi-demo
   cvars:
-    sv_hostname: "^7The ^5::^7JEDI^5:: ^7Demo - www.jediholo.net"
+    sv_hostname: "^7(RP) The ^5::^7JEDI^5:: ^7Demo - www.jediholo.net"
     sv_maxclients: "64"
     g_motd: "Welcome to the ::JEDI:: Demo Server"
     rp_motd: "^5::^7JEDI^5:: ^7Demo\\nwww.jediholo.net\\n\\n^1Demo Server Only\\n^7Please be ^3respectful^7,\\ndownload the ^3RPMod Client^7\\nand have fun!\\n\\nThe ^5::^7JEDI^5::^7 Temple can be found at\\n^5 temple.jediholo.net:29070"
@@ -62,9 +62,9 @@ mock:
     tag: master-2026.08.05-539f4d4
   args: [
     "-i", "game=rpmod",
-    "-i", "hostname=^7The ^5::^7JEDI^5:: ^7Demo - www.jediholo.net",
+    "-i", "hostname=^7(RP) The ^5::^7JEDI^5:: ^7Demo - www.jediholo.net",
     "-s", "gamename=RPMod 0.5.1c",
-    "-s", "sv_hostname=^7The ^5::^7JEDI^5:: ^7Demo - www.jediholo.net",
+    "-s", "sv_hostname=^7(RP) The ^5::^7JEDI^5:: ^7Demo - www.jediholo.net",
     "-m", "The JEDI Demo server has moved to 94.23.252.71:29074",
   ]
   hostPort: 29074
