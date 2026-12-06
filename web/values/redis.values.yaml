@@ -2,7 +2,7 @@ fullnameOverride: redis
 
 image:
   repository: docker.io/redis
-  tag: "8.10.3"
+  tag: "8.12.0"
 
 podSecurityContext:
   runAsUser: 1004
