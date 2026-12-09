@@ -397,6 +397,15 @@ resource "helm_release" "web_rpmod" {
   }
 }
 
+// Static assets
+resource "helm_release" "web_static" {
+  name      = "static"
+  chart     = "${path.module}/web/charts/static"
+  namespace = kubernetes_namespace.web_ns.metadata[0].name
+
+  values = [file("${path.module}/web/values/static.values.yaml")]
+}
+
 // Wordpress
 resource "helm_release" "web_wordpress" {
   name      = "wordpress"

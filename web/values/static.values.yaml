@@ -1,0 +1,52 @@
+fullnameOverride: static
+
+image:
+  repository: ghcr.io/jediholo/jedi-static
+  tag: master-2026.12.09-f2193c6
+
+podSecurityContext:
+  runAsUser: 1004
+  runAsGroup: 1005
+
+nodeSelector:
+  server-role-web: "true"
+  domain-jediholo-net: "true"
+
+ingress:
+  enabled: true
+  hosts:
+    - host: "jediholo.net"
+      paths:
+        - path: /.within.website/x/cmd/anubis/static/img
+          pathType: Prefix
+        - path: /.within.website/x/xess
+          pathType: Prefix
+    - host: "comport.jediholo.net"
+      paths:
+        - path: /.within.website/x/cmd/anubis/static/img
+          pathType: Prefix
+        - path: /.within.website/x/xess
+          pathType: Prefix
+    - host: "rpmod.jediholo.net"
+      paths:
+        - path: /.within.website/x/cmd/anubis/static/img
+          pathType: Prefix
+        - path: /.within.website/x/xess
+          pathType: Prefix
+    - host: "www.jediholo.net"
+      paths:
+        - path: /.within.website/x/cmd/anubis/static/img
+          pathType: Prefix
+        - path: /.within.website/x/xess
+          pathType: Prefix
+  tls:
+    - secretName: phpbb-tls
+      hosts:
+        - "comport.jediholo.net"
+    - secretName: rpmod-tls
+      hosts:
+        - "rpmod.jediholo.net"
+    - secretName: wordpress-tls
+      hosts:
+        - "jediholo.net"
+        - "www.jediholo.net"
