@@ -2,7 +2,7 @@ fullnameOverride: sftpgo
 
 image:
   repository: docker.io/drakkan/sftpgo
-  tag: "v2.7.6"
+  tag: "v2.8.0"
 
 podSecurityContext:
   runAsUser: 1100
