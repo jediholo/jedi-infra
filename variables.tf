@@ -137,6 +137,43 @@ variable "storage_bucket_names" {
   type        = list(string)
   description = "Storage bucket names (excluding prefix)"
 }
+variable "storage_bucket_options" {
+  default = {}
+  type = map(object({
+    encryption = optional(object({
+      algorithm = string
+    }), {
+      algorithm = "PLAINTEXT"
+    })
+    versioning = optional(object({
+      status = string
+    }), {
+      status = "DISABLED"
+    })
+  }))
+  description = "Storage bucket options (map of bucket name to options)"
+}
+variable "storage_bucket_rules" {
+  default = {}
+  type = map(list(object({
+    id     = string
+    status = string
+    filter = optional(object({
+      prefix = string
+    }))
+    expiration = optional(object({
+      days = number
+    }))
+    transitions = optional(list(object({
+      days          = number
+      storage_class = string
+    })))
+    noncurrent_version_expiration = optional(object({
+      noncurrent_days = number
+    }))
+  })))
+  description = "Storage bucket lifecycle rules (map of bucket name to list of rules)"
+}
 
 // Web
 variable "web_namespace" {

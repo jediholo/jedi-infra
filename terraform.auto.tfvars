@@ -94,7 +94,51 @@ jka_uptime_check_enabled = {
 
 # Storage
 storage_bucket_prefix = "jediholo-net"
-storage_bucket_names = [ "backups", "gamerepo-default", "gamerepo-jedi-downloads", "gamerepo-jedi-private", "gamerepo-jedi-skins" ]
+storage_bucket_names = ["backups", "gamerepo-default", "gamerepo-jedi-downloads", "gamerepo-jedi-private", "gamerepo-jedi-skins", "terraform"]
+storage_bucket_options = {
+  "backups" = {
+    encryption = {
+      algorithm = "AES256"
+    }
+  }
+  "terraform" = {
+    encryption = {
+      algorithm = "AES256"
+    }
+    versioning = {
+      status = "ENABLED"
+    }
+  }
+}
+storage_bucket_rules = {
+  "backups" = [
+    {
+      id: "30d-infrequent-access"
+      status: "ENABLED"
+      transitions: [
+        {
+          days: 30
+          storage_class: "STANDARD_IA"
+        }
+      ]
+    }
+  ]
+  "terraform" = [
+    {
+      id: "expire-plans"
+        status: "ENABLED"
+        filter: {
+          prefix: "plans/"
+        }
+        expiration: {
+          days: 7
+        }
+        noncurrent_version_expiration: {
+          noncurrent_days: 7
+        }
+    }
+  ]
+}
 
 # Web
 web_namespace = "domain-jediholo-net"
