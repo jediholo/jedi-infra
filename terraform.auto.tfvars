@@ -126,16 +126,16 @@ storage_bucket_rules = {
   "terraform" = [
     {
       id: "expire-plans"
-        status: "ENABLED"
-        filter: {
-          prefix: "plans/"
-        }
-        expiration: {
-          days: 7
-        }
-        noncurrent_version_expiration: {
-          noncurrent_days: 7
-        }
+      status: "ENABLED"
+      filter: {
+        prefix: "plans/"
+      }
+      expiration: {
+        days: 7
+      }
+      noncurrent_version_expiration: {
+        noncurrent_days: 7
+      }
     }
   ]
 }
@@ -183,10 +183,10 @@ web_namespace = "domain-jediholo-net"
 
 # Uptime checks
 uptime_check_urls = [
- "https://comport.jediholo.net/",
- "https://rpmod.jediholo.net/",
- "https://static.jediholo.net/",
- "https://www.jediholo.net/",
+  "https://comport.jediholo.net/",
+  "https://rpmod.jediholo.net/",
+  "https://static.jediholo.net/",
+  "https://www.jediholo.net/",
 ]
 uptime_frequency = 300000
-uptime_timeout = 10000
+uptime_timeout   = 10000

@@ -1,4 +1,4 @@
-// Deployments scale role
+# Deployments scale role
 resource "kubernetes_role_v1" "jka_role_deployments_scale" {
   metadata {
     name      = "role-deployments-scale"
@@ -11,7 +11,7 @@ resource "kubernetes_role_v1" "jka_role_deployments_scale" {
   }
 }
 
-// Deployments scale role binding
+# Deployments scale role binding
 resource "kubernetes_role_binding_v1" "jka_rolebinding_deployments_scale" {
   metadata {
     name      = "rolebinding-deployments-scale"
@@ -32,7 +32,7 @@ resource "kubernetes_role_binding_v1" "jka_rolebinding_deployments_scale" {
   }
 }
 
-// JKA servers
+# JKA servers
 resource "helm_release" "jka_server" {
   for_each  = toset(keys(var.jka_server_hostport))
   name      = each.value
@@ -67,7 +67,7 @@ resource "helm_release" "jka_server" {
   ]
 }
 
-// Backups
+# Backups
 resource "helm_release" "jka_backups" {
   name      = "backups"
   chart     = "${path.module}/jka/charts/backups"
@@ -87,7 +87,7 @@ resource "helm_release" "jka_backups" {
   ]
 }
 
-// Filebeat
+# Filebeat
 resource "helm_release" "jka_filebeat" {
   name      = "filebeat"
   chart     = "${path.module}/jka/charts/filebeat"
@@ -96,7 +96,7 @@ resource "helm_release" "jka_filebeat" {
   values = [file("${path.module}/jka/values/filebeat.values.yaml")]
 }
 
-// SFTPGo
+# SFTPGo
 resource "helm_release" "jka_sftpgo" {
   name      = "sftpgo"
   chart     = "${path.module}/jka/charts/sftpgo"
@@ -148,7 +148,7 @@ resource "helm_release" "jka_sftpgo" {
   )
 }
 
-// Uptime checks
+# Uptime checks
 resource "grafana_synthetic_monitoring_check" "jka_uptime_check" {
   for_each          = var.jka_server_hostport
   job               = replace(each.value, "/:.*$/", "")

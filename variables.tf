@@ -1,4 +1,4 @@
-// OVH provider
+# OVH provider
 variable "ovh_endpoint" {
   description = "OVH API endpoint"
 }
@@ -21,7 +21,7 @@ variable "ovh_region" {
   description = "OVH public cloud region"
 }
 
-// Google Cloud provider
+# Google Cloud provider
 variable "gcp_project_id" {
   description = "GCP project ID"
 }
@@ -29,7 +29,7 @@ variable "gcp_region" {
   description = "GCP region"
 }
 
-// Grafana provider
+# Grafana provider
 variable "grafana_url" {
   description = "Grafana URL"
 }
@@ -45,7 +45,7 @@ variable "grafana_sm_access_token" {
   sensitive   = true
 }
 
-// Kubernetes provider
+# Kubernetes provider
 variable "k8s_host" {
   description = "Kubernetes master host name"
 }
@@ -57,7 +57,7 @@ variable "k8s_token" {
   sensitive   = true
 }
 
-// DNS config
+# DNS config
 variable "dns_zone" {
   description = "DNS zone name"
 }
@@ -72,7 +72,7 @@ variable "dns_records" {
   description = "DNS records"
 }
 
-// JKA
+# JKA
 variable "jka_namespace" {
   description = "JKA Kubernetes namespace"
 }
@@ -128,7 +128,7 @@ variable "jka_backups_sa" {
   sensitive   = true
 }
 
-// Storage
+# Storage
 variable "storage_bucket_prefix" {
   description = "Storage buckets prefix"
 }
@@ -175,7 +175,7 @@ variable "storage_bucket_rules" {
   description = "Storage bucket lifecycle rules (map of bucket name to list of rules)"
 }
 
-// Web
+# Web
 variable "web_namespace" {
   description = "Web Kubernetes namespace"
 }
@@ -344,7 +344,7 @@ variable "web_wordpress_nonce_salt" {
   sensitive   = true
 }
 
-// Uptime checks
+# Uptime checks
 variable "uptime_check_urls" {
   default     = []
   type        = list(string)

@@ -1,4 +1,4 @@
-// Network policy for pods in same namespace
+# Network policy for pods in same namespace
 resource "kubernetes_network_policy_v1" "web_network_policy_same_ns" {
   metadata {
     name      = "allow-same-namespace"
@@ -17,7 +17,7 @@ resource "kubernetes_network_policy_v1" "web_network_policy_same_ns" {
   }
 }
 
-// Network policy for ingress nginx
+# Network policy for ingress nginx
 resource "kubernetes_network_policy_v1" "web_network_policy_ingress_nginx" {
   metadata {
     name      = "allow-ingress-nginx"
@@ -39,7 +39,7 @@ resource "kubernetes_network_policy_v1" "web_network_policy_ingress_nginx" {
   }
 }
 
-// Network policy for elastic operator
+# Network policy for elastic operator
 resource "kubernetes_network_policy_v1" "web_network_policy_elastic_system" {
   metadata {
     name      = "allow-elastic-system"
@@ -61,7 +61,7 @@ resource "kubernetes_network_policy_v1" "web_network_policy_elastic_system" {
   }
 }
 
-// Network policy for Logstash from JKA Filebeat
+# Network policy for Logstash from JKA Filebeat
 resource "kubernetes_network_policy_v1" "web_network_policy_logstash_jka_filebeat" {
   metadata {
     name      = "allow-logstash-from-jka-filebeat"
@@ -91,7 +91,7 @@ resource "kubernetes_network_policy_v1" "web_network_policy_logstash_jka_filebea
   }
 }
 
-// Backups
+# Backups
 resource "helm_release" "web_backups" {
   name      = "backups"
   chart     = "${path.module}/web/charts/backups"
@@ -127,7 +127,7 @@ resource "helm_release" "web_backups" {
   ]
 }
 
-// Default backend
+# Default backend
 resource "helm_release" "web_default_backend" {
   name      = "default-backend"
   chart     = "${path.module}/web/charts/default-backend"
@@ -136,7 +136,7 @@ resource "helm_release" "web_default_backend" {
   values = [file("${path.module}/web/values/default-backend.values.yaml")]
 }
 
-// ActiveMQ broker
+# ActiveMQ broker
 resource "helm_release" "web_activemq" {
   name      = "activemq"
   chart     = "${path.module}/web/charts/activemq"
@@ -152,7 +152,7 @@ resource "helm_release" "web_activemq" {
   ]
 }
 
-// Apache web server
+# Apache web server
 resource "helm_release" "web_apache" {
   name      = "apache"
   chart     = "${path.module}/web/charts/apache"
@@ -161,7 +161,7 @@ resource "helm_release" "web_apache" {
   values = [file("${path.module}/web/values/apache.values.yaml")]
 }
 
-// Logstash
+# Logstash
 resource "helm_release" "web_logstash" {
   name      = "logstash"
   chart     = "${path.module}/web/charts/logstash"
@@ -217,7 +217,7 @@ resource "google_pubsub_topic_iam_member" "web_logstash_pubsub_topic_publisher" 
   member  = "serviceAccount:${google_service_account.web_logstash_sa.email}"
 }
 
-// Mail server (outbound only)
+# Mail server (outbound only)
 resource "helm_release" "web_mailserver" {
   name      = "mailserver"
   chart     = "${path.module}/web/charts/mailserver"
@@ -233,7 +233,7 @@ resource "helm_release" "web_mailserver" {
   ]
 }
 
-// Matomo
+# Matomo
 resource "helm_release" "web_matomo" {
   name      = "matomo"
   chart     = "${path.module}/web/charts/matomo"
@@ -257,7 +257,7 @@ resource "helm_release" "web_matomo" {
   ]
 }
 
-// MySQL database
+# MySQL database
 resource "helm_release" "web_mysql" {
   name      = "mysql"
   chart     = "${path.module}/web/charts/mysql"
@@ -280,7 +280,7 @@ resource "helm_release" "web_mysql_slave" {
   values = [file("${path.module}/web/values/mysql-slave.values.yaml")]
 }
 
-// phpBB
+# phpBB
 resource "helm_release" "web_phpbb" {
   name      = "phpbb"
   chart     = "${path.module}/web/charts/phpbb"
@@ -308,7 +308,7 @@ resource "helm_release" "web_phpbb" {
   ]
 }
 
-// phpMyAdmin
+# phpMyAdmin
 resource "helm_release" "web_phpmyadmin" {
   name      = "phpmyadmin"
   chart     = "${path.module}/web/charts/phpmyadmin"
@@ -317,7 +317,7 @@ resource "helm_release" "web_phpmyadmin" {
   values = [file("${path.module}/web/values/phpmyadmin.values.yaml")]
 }
 
-// n8n
+# n8n
 resource "helm_release" "web_n8n" {
   name      = "n8n"
   chart     = "${path.module}/web/charts/n8n"
@@ -326,7 +326,7 @@ resource "helm_release" "web_n8n" {
   values = [file("${path.module}/web/values/n8n.values.yaml")]
 }
 
-// Qdrant
+# Qdrant
 resource "helm_release" "web_qdrant" {
   name      = "qdrant"
   chart     = "${path.module}/web/charts/qdrant"
@@ -342,7 +342,7 @@ resource "helm_release" "web_qdrant" {
   ]
 }
 
-// Redis cache server
+# Redis cache server
 resource "helm_release" "web_redis" {
   name      = "redis"
   chart     = "${path.module}/web/charts/redis"
@@ -351,7 +351,7 @@ resource "helm_release" "web_redis" {
   values = [file("${path.module}/web/values/redis.values.yaml")]
 }
 
-// RPMod Web
+# RPMod Web
 resource "helm_release" "web_rpmod" {
   name      = "rpmod"
   chart     = "${path.module}/web/charts/rpmod"
@@ -407,7 +407,7 @@ resource "helm_release" "web_rpmod" {
   ]
 }
 
-// Static assets
+# Static assets
 resource "helm_release" "web_static" {
   name      = "static"
   chart     = "${path.module}/web/charts/static"
@@ -416,7 +416,7 @@ resource "helm_release" "web_static" {
   values = [file("${path.module}/web/values/static.values.yaml")]
 }
 
-// Wordpress
+# Wordpress
 resource "helm_release" "web_wordpress" {
   name      = "wordpress"
   chart     = "${path.module}/web/charts/wordpress"
