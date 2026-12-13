@@ -1,18 +1,8 @@
-// Kubernetes namespace
-resource "kubernetes_namespace" "jka_ns" {
-  metadata {
-    name = var.jka_namespace
-    labels = {
-      "name" = var.jka_namespace
-    }
-  }
-}
-
 // Deployments scale role
-resource "kubernetes_role" "jka_role_deployments_scale" {
+resource "kubernetes_role_v1" "jka_role_deployments_scale" {
   metadata {
     name      = "role-deployments-scale"
-    namespace = kubernetes_namespace.jka_ns.metadata[0].name
+    namespace = var.jka_namespace
   }
   rule {
     api_groups = ["apps"]
@@ -22,15 +12,15 @@ resource "kubernetes_role" "jka_role_deployments_scale" {
 }
 
 // Deployments scale role binding
-resource "kubernetes_role_binding" "jka_rolebinding_deployments_scale" {
+resource "kubernetes_role_binding_v1" "jka_rolebinding_deployments_scale" {
   metadata {
     name      = "rolebinding-deployments-scale"
-    namespace = kubernetes_namespace.jka_ns.metadata[0].name
+    namespace = var.jka_namespace
   }
   role_ref {
     api_group = "rbac.authorization.k8s.io"
     kind      = "Role"
-    name      = kubernetes_role.jka_role_deployments_scale.metadata[0].name
+    name      = kubernetes_role_v1.jka_role_deployments_scale.metadata[0].name
   }
   dynamic "subject" {
     for_each = { for sa in var.jka_deployments_scale_sa : sha1("${sa.name}_${sa.namespace}") => sa }
@@ -47,55 +37,61 @@ resource "helm_release" "jka_server" {
   for_each  = toset(keys(var.jka_server_hostport))
   name      = each.value
   chart     = "${path.module}/jka/charts/jka"
-  namespace = kubernetes_namespace.jka_ns.metadata[0].name
+  namespace = var.jka_namespace
 
   values = [file("${path.module}/jka/values/${each.value}.values.yaml")]
 
-  set {
-    name  = "service.externalIPs[0]"
-    value = var.jka_external_ip
-  }
-  set_sensitive {
-    name  = "jka.cvars.g_password"
-    value = lookup(var.jka_server_password, each.value, lookup(var.jka_server_password, "default", ""))
-  }
-  set_sensitive {
-    name  = "jka.cvars.rconpassword"
-    value = lookup(var.jka_rcon_password, each.value, lookup(var.jka_rcon_password, "default", ""))
-  }
-  set_sensitive {
-    name  = "jka.cvars.rp_accounts_AM_servicePassword"
-    value = lookup(var.jka_am_password, each.value, lookup(var.jka_am_password, "default", ""))
-  }
-  set_sensitive {
-    name  = "exporter.env.RCON_PASSWORD"
-    value = lookup(var.jka_rcon_password, each.value, lookup(var.jka_rcon_password, "default", ""))
-  }
+  set = [
+    {
+      name  = "service.externalIPs[0]"
+      value = var.jka_external_ip
+    }
+  ]
+  set_sensitive = [
+    {
+      name  = "jka.cvars.g_password"
+      value = lookup(var.jka_server_password, each.value, lookup(var.jka_server_password, "default", ""))
+    },
+    {
+      name  = "jka.cvars.rconpassword"
+      value = lookup(var.jka_rcon_password, each.value, lookup(var.jka_rcon_password, "default", ""))
+    },
+    {
+      name  = "jka.cvars.rp_accounts_AM_servicePassword"
+      value = lookup(var.jka_am_password, each.value, lookup(var.jka_am_password, "default", ""))
+    },
+    {
+      name  = "exporter.env.RCON_PASSWORD"
+      value = lookup(var.jka_rcon_password, each.value, lookup(var.jka_rcon_password, "default", ""))
+    }
+  ]
 }
 
 // Backups
 resource "helm_release" "jka_backups" {
   name      = "backups"
   chart     = "${path.module}/jka/charts/backups"
-  namespace = kubernetes_namespace.jka_ns.metadata[0].name
+  namespace = var.jka_namespace
 
   values = [file("${path.module}/jka/values/backups.values.yaml")]
 
-  set_sensitive {
-    name  = "secrets.swift.openrc"
-    value = var.jka_backups_openrc
-  }
-  set_sensitive {
-    name  = "secrets.gcs.sa"
-    value = base64encode(var.jka_backups_sa)
-  }
+  set_sensitive = [
+    {
+      name  = "secrets.swift.openrc"
+      value = var.jka_backups_openrc
+    },
+    {
+      name  = "secrets.gcs.sa"
+      value = base64encode(var.jka_backups_sa)
+    }
+  ]
 }
 
 // Filebeat
 resource "helm_release" "jka_filebeat" {
   name      = "filebeat"
   chart     = "${path.module}/jka/charts/filebeat"
-  namespace = kubernetes_namespace.jka_ns.metadata[0].name
+  namespace = var.jka_namespace
 
   values = [file("${path.module}/jka/values/filebeat.values.yaml")]
 }
@@ -104,60 +100,52 @@ resource "helm_release" "jka_filebeat" {
 resource "helm_release" "jka_sftpgo" {
   name      = "sftpgo"
   chart     = "${path.module}/jka/charts/sftpgo"
-  namespace = kubernetes_namespace.jka_ns.metadata[0].name
+  namespace = var.jka_namespace
 
   values = [file("${path.module}/jka/values/sftpgo.values.yaml")]
 
-  set_sensitive {
-    name  = "env.SFTPGO_DEFAULT_ADMIN_PASSWORD"
-    value = var.jka_sftpgo_admin_password
-  }
-  set {
-    name  = "service.sftp.externalIPs[0]"
-    value = var.jka_external_ip
-  }
-  dynamic "set" {
-    for_each = { for i, v in keys(var.jka_server_hostport) : i => v }
-    content {
-      name  = "initdata.users[${set.key}].status"
-      value = "1"
+  set_sensitive = [
+    {
+      name  = "env.SFTPGO_DEFAULT_ADMIN_PASSWORD"
+      value = var.jka_sftpgo_admin_password
     }
-  }
-  dynamic "set" {
-    for_each = { for i, v in keys(var.jka_server_hostport) : i => v }
-    content {
-      name  = "initdata.users[${set.key}].username"
-      value = set.value
-    }
-  }
-  dynamic "set" {
-    for_each = { for i, v in keys(var.jka_server_hostport) : i => v }
-    content {
-      name  = "initdata.users[${set.key}].password"
-      value = "\\{SHA512\\}${sha512(lookup(var.jka_ftp_password, set.value, lookup(var.jka_ftp_password, "default", "")))}"
-    }
-  }
-  dynamic "set" {
-    for_each = { for i, v in keys(var.jka_server_hostport) : i => v }
-    content {
-      name  = "initdata.users[${set.key}].permissions./[0]"
-      value = "*"
-    }
-  }
-  dynamic "set" {
-    for_each = { for i, v in keys(var.jka_server_hostport) : i => v }
-    content {
-      name  = "initdata.users[${set.key}].groups[0].name"
-      value = "jka"
-    }
-  }
-  dynamic "set" {
-    for_each = { for i, v in keys(var.jka_server_hostport) : i => v }
-    content {
-      name  = "initdata.users[${set.key}].groups[0].type"
-      value = "1"
-    }
-  }
+  ]
+  set = concat(
+    [
+      {
+        name  = "service.sftp.externalIPs[0]"
+        value = var.jka_external_ip
+      }
+    ],
+    flatten([
+      for i, username in keys(var.jka_server_hostport) : [
+        {
+          name  = "initdata.users[${i}].status"
+          value = "1"
+        },
+        {
+          name  = "initdata.users[${i}].username"
+          value = username
+        },
+        {
+          name  = "initdata.users[${i}].password"
+          value = "\\{SHA512\\}${sha512(lookup(var.jka_ftp_password, username, lookup(var.jka_ftp_password, "default", "")))}"
+        },
+        {
+          name  = "initdata.users[${i}].permissions./[0]"
+          value = "*"
+        },
+        {
+          name  = "initdata.users[${i}].groups[0].name"
+          value = "jka"
+        },
+        {
+          name  = "initdata.users[${i}].groups[0].type"
+          value = "1"
+        }
+      ]
+    ])
+  )
 }
 
 // Uptime checks
