@@ -2,7 +2,7 @@ fullnameOverride: jedi-grounds
 
 image:
   repository: ghcr.io/jediholo/rpmod-game
-  tag: 0.5.2b
+  tag: 0.5.2c
 
 service:
   port: 29071
