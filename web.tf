@@ -308,15 +308,6 @@ resource "helm_release" "web_phpbb" {
   ]
 }
 
-# phpMyAdmin
-resource "helm_release" "web_phpmyadmin" {
-  name      = "phpmyadmin"
-  chart     = "${path.module}/web/charts/phpmyadmin"
-  namespace = var.web_namespace
-
-  values = [file("${path.module}/web/values/phpmyadmin.values.yaml")]
-}
-
 # n8n
 resource "helm_release" "web_n8n" {
   name      = "n8n"
