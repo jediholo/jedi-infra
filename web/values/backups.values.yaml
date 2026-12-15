@@ -43,6 +43,7 @@ backups:
       s3:jediholo-net-gamerepo-jedi-private gcs:jediholo-net-gamerepo-jedi-private --checksum
       s3:jediholo-net-gamerepo-jedi-skins gcs:jediholo-net-gamerepo-jedi-skins --checksum
       s3:jediholo-net-gamerepo-jedi-skins/assets/ /srv/www/sd/files/htdocs/repos/jedi-skins/assets/
+      s3:jediholo-net-terraform gcs:jediholo-net-terraform --checksum
 
 schedules:
   files: "15 5 * * *"
