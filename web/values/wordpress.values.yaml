@@ -76,7 +76,7 @@ anubis:
   enabled: false
   image:
     repository: ghcr.io/techarohq/anubis
-    tag: v1.29.0
+    tag: v1.29.1
   config:
     geoip:
       asn:
