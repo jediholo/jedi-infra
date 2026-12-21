@@ -2,7 +2,7 @@ fullnameOverride: jedi-temple
 
 image:
   repository: ghcr.io/jediholo/rpmod-game
-  tag: 0.5.2c
+  tag: 0.5.2
 
 service:
   port: 29070
