@@ -22,6 +22,20 @@ ingress:
       hosts:
         - "services.jediholo.net"
 
+httpRoute:
+  enabled: true
+  parentRefs:
+    - name: domain-jediholo-net
+      namespace: agentgateway-system
+      kind: ListenerSet
+  hostnames:
+    - "services.jediholo.net"
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /piwik
+
 cron:
   schedule: "27 * * * *"
 

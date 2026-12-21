@@ -58,6 +58,21 @@ ingress:
         - "demo.jediholo.net"
         - "galaxy.jediholo.net"
 
+httpRoute:
+  enabled: true
+  parentRefs:
+    - name: domain-jediholo-net
+      namespace: agentgateway-system
+      kind: ListenerSet
+  hostnames:
+    - "demo.jediholo.net"
+    - "discord.jediholo.net"
+    - "files.jediholo.net"
+    - "galaxy.jediholo.net"
+    - "grounds.jediholo.net"
+    - "services.jediholo.net"
+    - "temple.jediholo.net"
+
 env:
   SERVER_ENV: production
   SERVER_NAME: srv01.jediholo.net

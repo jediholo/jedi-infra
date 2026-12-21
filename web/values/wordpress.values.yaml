@@ -29,6 +29,16 @@ ingress:
         - "jediholo.net"
         - "www.jediholo.net"
 
+httpRoute:
+  enabled: true
+  parentRefs:
+    - name: domain-jediholo-net
+      namespace: agentgateway-system
+      kind: ListenerSet
+  hostnames:
+    - "jediholo.net"
+    - "www.jediholo.net"
+
 env:
   WORDPRESS_DB_HOST: mysql
   WORDPRESS_DB_NAME: jedi-wordpress

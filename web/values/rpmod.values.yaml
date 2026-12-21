@@ -29,6 +29,15 @@ ingress:
       hosts:
         - "rpmod.jediholo.net"
 
+httpRoute:
+  enabled: true
+  parentRefs:
+    - name: domain-jediholo-net
+      namespace: agentgateway-system
+      kind: ListenerSet
+  hostnames:
+    - "rpmod.jediholo.net"
+
 volumes:
   data:
     hostPath:

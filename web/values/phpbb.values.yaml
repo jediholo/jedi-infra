@@ -28,6 +28,15 @@ ingress:
       hosts:
         - "comport.jediholo.net"
 
+httpRoute:
+  enabled: true
+  parentRefs:
+    - name: domain-jediholo-net
+      namespace: agentgateway-system
+      kind: ListenerSet
+  hostnames:
+    - "comport.jediholo.net"
+
 env:
   PHPBB_COOKIE_SECURE: "true"
   PHPBB_DATABASE_HOST: mysql

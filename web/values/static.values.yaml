@@ -50,3 +50,23 @@ ingress:
       hosts:
         - "jediholo.net"
         - "www.jediholo.net"
+
+httpRoute:
+  enabled: true
+  parentRefs:
+    - name: domain-jediholo-net
+      namespace: agentgateway-system
+      kind: ListenerSet
+  hostnames:
+    - "jediholo.net"
+    - "comport.jediholo.net"
+    - "rpmod.jediholo.net"
+    - "www.jediholo.net"
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /.within.website/x/cmd/anubis/static/img
+        - path:
+            type: PathPrefix
+            value: /.within.website/x/xess

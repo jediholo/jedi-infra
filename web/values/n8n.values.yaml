@@ -23,6 +23,15 @@ ingress:
       hosts:
         - "n8n.jediholo.net"
 
+httpRoute:
+  enabled: true
+  parentRefs:
+    - name: domain-jediholo-net
+      namespace: agentgateway-system
+      kind: ListenerSet
+  hostnames:
+    - "n8n.jediholo.net"
+
 podAnnotations:
   prometheus.io/port: "5678"
   prometheus.io/scrape: "true"
