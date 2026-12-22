@@ -1,3 +1,127 @@
+# Network policy for pods in same namespace
+resource "kubernetes_network_policy_v1" "jka_network_policy_same_ns" {
+  metadata {
+    name      = "allow-same-namespace"
+    namespace = var.jka_namespace
+  }
+  spec {
+    policy_types = ["Ingress"]
+    pod_selector {
+    }
+    ingress {
+      from {
+        pod_selector {
+        }
+      }
+    }
+  }
+}
+
+# Network policy for agentgateway
+resource "kubernetes_network_policy_v1" "jka_network_policy_agentgateway" {
+  metadata {
+    name      = "allow-agentgateway"
+    namespace = var.jka_namespace
+  }
+  spec {
+    policy_types = ["Ingress"]
+    pod_selector {
+    }
+    ingress {
+      from {
+        namespace_selector {
+          match_labels = {
+            "name" = "agentgateway-system"
+          }
+        }
+      }
+    }
+  }
+}
+
+# Network policy for ingress nginx
+resource "kubernetes_network_policy_v1" "jka_network_policy_ingress_nginx" {
+  metadata {
+    name      = "allow-ingress-nginx"
+    namespace = var.jka_namespace
+  }
+  spec {
+    policy_types = ["Ingress"]
+    pod_selector {
+    }
+    ingress {
+      from {
+        namespace_selector {
+          match_labels = {
+            "name" = "ingress-nginx"
+          }
+        }
+      }
+    }
+  }
+}
+
+# Network policy for elastic operator
+resource "kubernetes_network_policy_v1" "jka_network_policy_elastic_system" {
+  metadata {
+    name      = "allow-elastic-system"
+    namespace = var.jka_namespace
+  }
+  spec {
+    policy_types = ["Ingress"]
+    pod_selector {
+    }
+    ingress {
+      from {
+        namespace_selector {
+          match_labels = {
+            "name" = "elastic-system"
+          }
+        }
+      }
+    }
+  }
+}
+
+# Network policy for JKA servers
+resource "kubernetes_network_policy_v1" "jka_network_policy_jka_server" {
+  metadata {
+    name      = "allow-jka-server"
+    namespace = var.jka_namespace
+  }
+  spec {
+    policy_types = ["Ingress"]
+    pod_selector {
+      match_labels = {
+        "app.kubernetes.io/name" = "jka"
+      }
+    }
+    ingress {}
+  }
+}
+
+# Network policy for domain-jediholo-net
+resource "kubernetes_network_policy_v1" "jka_network_policy_domain_jediholo_net" {
+  metadata {
+    name      = "allow-domain-jediholo-net"
+    namespace = var.jka_namespace
+  }
+  spec {
+    policy_types = ["Ingress"]
+    pod_selector {
+    }
+    ingress {
+      from {
+        namespace_selector {
+          match_labels = {
+            "name" = "domain-jediholo-net"
+          }
+        }
+      }
+    }
+  }
+}
+
 # Deployments scale role
 resource "kubernetes_role_v1" "jka_role_deployments_scale" {
   metadata {
