@@ -28,6 +28,15 @@ ingress:
       hosts:
         - "ftp.jediholo.net"
 
+httpRoute:
+  enabled: true
+  parentRefs:
+    - name: domain-jediholo-net
+      namespace: agentgateway-system
+      kind: ListenerSet
+  hostnames:
+    - "ftp.jediholo.net"
+
 volumes:
   - name: sftpgo
     hostPath:
