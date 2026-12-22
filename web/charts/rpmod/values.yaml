@@ -144,12 +144,12 @@ anubis:
       - name: ws
         path_regex: ^/ws/.*$
         action: ALLOW
+      - name: files
+        path_regex: ^/(downloads|files|repos)/.*$
+        action: ALLOW
       - import: (data)/meta/default-config.yaml
       - name: assets
         path_regex: '^/(css|img|js)/.*$'
-        action: ALLOW
-      - name: files
-        path_regex: ^/(downloads|files|repos)/.*$
         action: ALLOW
       - name: icons
         path_regex: '^/(android-chrome|apple-touch-icon)[^/]*\.png$'
