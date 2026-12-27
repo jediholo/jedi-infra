@@ -2,7 +2,7 @@ fullnameOverride: qdrant
 
 image:
   repository: docker.io/qdrant/qdrant
-  tag: "v1.20.4"
+  tag: "v1.21.0"
 
 podSecurityContext:
   runAsUser: 1004
