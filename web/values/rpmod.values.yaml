@@ -2,7 +2,7 @@ fullnameOverride: rpmod
 
 image:
   repository: ghcr.io/jediholo/rpmod-web
-  tag: 0.5.2
+  tag: master-2026.12.30-44d075a
 
 podSecurityContext:
   runAsUser: 1004
