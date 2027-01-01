@@ -12,22 +12,6 @@ nodeSelector:
   server-role-web: "true"
   domain-jediholo-net: "true"
 
-ingress:
-  enabled: true
-  annotations:
-    cert-manager.io/cluster-issuer: letsencrypt-prod
-    nginx.ingress.kubernetes.io/default-backend: default-backend
-    nginx.ingress.kubernetes.io/proxy-body-size: 100m
-  hosts:
-    - host: "comport.jediholo.net"
-      paths:
-        - path: /
-          pathType: Prefix
-  tls:
-    - secretName: phpbb-tls
-      hosts:
-        - "comport.jediholo.net"
-
 httpRoute:
   enabled: true
   parentRefs:

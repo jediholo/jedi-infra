@@ -8,21 +8,6 @@ nodeSelector:
   server-role-web: "true"
   domain-jediholo-net: "true"
 
-ingress:
-  enabled: true
-  annotations:
-    cert-manager.io/cluster-issuer: letsencrypt-prod
-    nginx.ingress.kubernetes.io/default-backend: default-backend
-  hosts:
-    - host: "n8n.jediholo.net"
-      paths:
-        - path: /
-          pathType: Prefix
-  tls:
-    - secretName: n8n-tls
-      hosts:
-        - "n8n.jediholo.net"
-
 httpRoute:
   enabled: true
   parentRefs:

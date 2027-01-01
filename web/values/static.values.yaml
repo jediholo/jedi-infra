@@ -12,45 +12,6 @@ nodeSelector:
   server-role-web: "true"
   domain-jediholo-net: "true"
 
-ingress:
-  enabled: true
-  hosts:
-    - host: "jediholo.net"
-      paths:
-        - path: /.within.website/x/cmd/anubis/static/img
-          pathType: Prefix
-        - path: /.within.website/x/xess
-          pathType: Prefix
-    - host: "comport.jediholo.net"
-      paths:
-        - path: /.within.website/x/cmd/anubis/static/img
-          pathType: Prefix
-        - path: /.within.website/x/xess
-          pathType: Prefix
-    - host: "rpmod.jediholo.net"
-      paths:
-        - path: /.within.website/x/cmd/anubis/static/img
-          pathType: Prefix
-        - path: /.within.website/x/xess
-          pathType: Prefix
-    - host: "www.jediholo.net"
-      paths:
-        - path: /.within.website/x/cmd/anubis/static/img
-          pathType: Prefix
-        - path: /.within.website/x/xess
-          pathType: Prefix
-  tls:
-    - secretName: phpbb-tls
-      hosts:
-        - "comport.jediholo.net"
-    - secretName: rpmod-tls
-      hosts:
-        - "rpmod.jediholo.net"
-    - secretName: wordpress-tls
-      hosts:
-        - "jediholo.net"
-        - "www.jediholo.net"
-
 httpRoute:
   enabled: true
   parentRefs:

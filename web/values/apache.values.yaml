@@ -12,52 +12,6 @@ nodeSelector:
   server-role-web: "true"
   domain-jediholo-net: "true"
 
-ingress:
-  enabled: true
-  annotations:
-    cert-manager.io/cluster-issuer: letsencrypt-prod
-    nginx.ingress.kubernetes.io/default-backend: default-backend
-    nginx.ingress.kubernetes.io/proxy-body-size: 300m
-  hosts:
-    - host: "files.jediholo.net"
-      paths:
-        - path: /
-          pathType: Prefix
-    - host: "services.jediholo.net"
-      paths:
-        - path: /
-          pathType: Prefix
-    - host: "discord.jediholo.net"
-      paths:
-        - path: /
-          pathType: Prefix
-    - host: "temple.jediholo.net"
-      paths:
-        - path: /
-          pathType: Prefix
-    - host: "grounds.jediholo.net"
-      paths:
-        - path: /
-          pathType: Prefix
-    - host: "demo.jediholo.net"
-      paths:
-        - path: /
-          pathType: Prefix
-    - host: "galaxy.jediholo.net"
-      paths:
-        - path: /
-          pathType: Prefix
-  tls:
-    - secretName: apache-tls
-      hosts:
-        - "files.jediholo.net"
-        - "services.jediholo.net"
-        - "discord.jediholo.net"
-        - "temple.jediholo.net"
-        - "grounds.jediholo.net"
-        - "demo.jediholo.net"
-        - "galaxy.jediholo.net"
-
 httpRoute:
   enabled: true
   parentRefs:

@@ -12,23 +12,6 @@ nodeSelector:
   server-role-web: "true"
   domain-jediholo-net: "true"
 
-ingress:
-  enabled: true
-  annotations:
-    cert-manager.io/cluster-issuer: letsencrypt-prod
-    nginx.ingress.kubernetes.io/default-backend: default-backend
-    nginx.ingress.kubernetes.io/proxy-body-size: 300m
-    nginx.ingress.kubernetes.io/proxy-send-timeout: "300"
-  hosts:
-    - host: "rpmod.jediholo.net"
-      paths:
-        - path: /
-          pathType: Prefix
-  tls:
-    - secretName: rpmod-tls
-      hosts:
-        - "rpmod.jediholo.net"
-
 httpRoute:
   enabled: true
   parentRefs:

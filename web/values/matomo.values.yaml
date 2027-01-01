@@ -8,20 +8,6 @@ nodeSelector:
   server-role-web: "true"
   domain-jediholo-net: "true"
 
-ingress:
-  enabled: true
-  annotations:
-    nginx.ingress.kubernetes.io/default-backend: default-backend
-  hosts:
-    - host: "services.jediholo.net"
-      paths:
-        - path: /piwik
-          pathType: Prefix
-  tls:
-    - secretName: apache-tls
-      hosts:
-        - "services.jediholo.net"
-
 httpRoute:
   enabled: true
   parentRefs:
